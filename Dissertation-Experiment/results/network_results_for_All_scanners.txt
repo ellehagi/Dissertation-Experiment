@@ -1,0 +1,969 @@
+useruserhagi@tests-MacBook-Air network % time checkov -f network.tf         
+2026-07-07 20:42:06,285 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=network.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=network.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 5, Failed checks: 5, Skipped checks: 0
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /network.tf:1-3
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /network.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /network.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+
+checkov -f network.tf  5.42s user 2.05s system 74% cpu 9.975 total
+userhagi@tests-MacBook-Air network % time checkov -f network.tf
+2026-07-07 20:44:24,523 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=network.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=network.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 5, Failed checks: 5, Skipped checks: 0
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /network.tf:1-3
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /network.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /network.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+
+checkov -f network.tf  4.35s user 1.59s system 59% cpu 10.062 total
+userhagi@tests-MacBook-Air network % time checkov -f network.tf
+2026-07-07 20:47:34,375 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/userhagi/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=network.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=network.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 5, Failed checks: 5, Skipped checks: 0
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /network.tf:1-3
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	FAILED for resource: aws_security_group.insecure_sg
+	File: /network.tf:9-33
+
+		9  | resource "aws_security_group" "insecure_sg" {
+		10 |   name        = "insecure-security-group"
+		11 |   description = "Security group with unrestricted SSH access"
+		12 |   vpc_id      = aws_vpc.test_vpc.id
+		13 | 
+		14 |   ingress {
+		15 |     description = "Allow SSH from anywhere"
+		16 |     from_port   = 22
+		17 |     to_port     = 22
+		18 |     protocol    = "tcp"
+		19 |     cidr_blocks = ["0.0.0.0/0"]
+		20 |   }
+		21 | 
+		22 |   egress {
+		23 |     description = "Allow all outbound traffic"
+		24 |     from_port   = 0
+		25 |     to_port     = 0
+		26 |     protocol    = "-1"
+		27 |     cidr_blocks = ["0.0.0.0/0"]
+		28 |   }
+		29 | 
+		30 |   tags = {
+		31 |     Name = "Healthcare-Insecure-Security-Group"
+		32 |   }
+		33 | }
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /network.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /network.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+
+checkov -f network.tf  4.22s user 1.51s system 62% cpu 9.229 total
+userhagi@tests-MacBook-Air network % time tfsec .                       
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:19
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_security_group" "insecure_sg" {
+   ..  
+   19  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   33    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:27
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_security_group" "insecure_sg" {
+   ..  
+   27  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   33    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 MEDIUM VPC Flow Logs is not enabled for VPC  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:5-7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_vpc" "test_vpc" {
+    6      cidr_block = "10.0.0.0/16"
+    7    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-require-vpc-flow-logs-for-all-vpcs
+      Impact Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.
+  Resolution Enable flow logs for VPC
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             8.490403ms
+  parsing              2.499316ms
+  adaptation           20.842092ms
+  checks               7.009826ms
+  total                38.841637ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     3
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               3
+  ignored              0
+  critical             2
+  high                 0
+  medium               1
+  low                  0
+
+  3 passed, 3 potential problem(s) detected.
+
+tfsec .  1.81s user 0.13s system 91% cpu 2.119 total
+userhagi@tests-MacBook-Air network % time tfsec .
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:19
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_security_group" "insecure_sg" {
+   ..  
+   19  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   33    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:27
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_security_group" "insecure_sg" {
+   ..  
+   27  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   33    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 MEDIUM VPC Flow Logs is not enabled for VPC  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:5-7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_vpc" "test_vpc" {
+    6      cidr_block = "10.0.0.0/16"
+    7    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-require-vpc-flow-logs-for-all-vpcs
+      Impact Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.
+  Resolution Enable flow logs for VPC
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             8.352778ms
+  parsing              8.853542ms
+  adaptation           18.062847ms
+  checks               17.514705ms
+  total                52.783872ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     3
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               3
+  ignored              0
+  critical             2
+  high                 0
+  medium               1
+  low                  0
+
+  3 passed, 3 potential problem(s) detected.
+
+tfsec .  1.78s user 0.25s system 102% cpu 1.985 total
+userhagi@tests-MacBook-Air network % time tfsec .
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:19
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_security_group" "insecure_sg" {
+   ..  
+   19  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   33    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:27
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_security_group" "insecure_sg" {
+   ..  
+   27  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   33    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 MEDIUM VPC Flow Logs is not enabled for VPC  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  network.tf:5-7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_vpc" "test_vpc" {
+    6      cidr_block = "10.0.0.0/16"
+    7    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-require-vpc-flow-logs-for-all-vpcs
+      Impact Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.
+  Resolution Enable flow logs for VPC
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             946.816µs
+  parsing              8.022882ms
+  adaptation           20.182605ms
+  checks               18.575182ms
+  total                47.727485ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     3
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               3
+  ignored              0
+  critical             2
+  high                 0
+  medium               1
+  low                  0
+
+  3 passed, 3 potential problem(s) detected.
+
+tfsec .  1.80s user 0.23s system 107% cpu 1.890 total
+userhagi@tests-MacBook-Air network % time terrascan scan -f network.tf  
+2026/07/07 21:02:19 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Violation Details -
+    
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	network.tf
+	Module Name    :	root
+	Line           :	5
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	Security Groups - Unrestricted Specific Ports - (SSH,22)
+	File           :	network.tf
+	Module Name    :	root
+	Line           :	9
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/userhagi/Desktop/Dissertation-Experiment/terraform/network/network.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 20:02:22.199166 +0000 UTC
+	Policies Validated  :	139
+	Violated Policies   :	2
+	Low                 :	1
+	Medium              :	0
+	High                :	1
+terrascan scan -f network.tf  3.02s user 0.39s system 98% cpu 3.460 total
+userhagi@tests-MacBook-Air network % time terrascan scan -f network.tf
+2026/07/07 21:04:47 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Violation Details -
+    
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	network.tf
+	Module Name    :	root
+	Line           :	5
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	Security Groups - Unrestricted Specific Ports - (SSH,22)
+	File           :	network.tf
+	Module Name    :	root
+	Line           :	9
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/userhagi/Desktop/Dissertation-Experiment/terraform/network/network.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 20:04:50.320845 +0000 UTC
+	Policies Validated  :	139
+	Violated Policies   :	2
+	Low                 :	1
+	Medium              :	0
+	High                :	1
+terrascan scan -f network.tf  3.10s user 0.49s system 86% cpu 4.140 total
+userhagi@tests-MacBook-Air network % time terrascan scan -f network.tf
+2026/07/07 21:08:04 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Violation Details -
+    
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	network.tf
+	Module Name    :	root
+	Line           :	5
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	Security Groups - Unrestricted Specific Ports - (SSH,22)
+	File           :	network.tf
+	Module Name    :	root
+	Line           :	9
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/userhagi/Desktop/Dissertation-Experiment/terraform/network/network.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 20:08:08.909996 +0000 UTC
+	Policies Validated  :	139
+	Violated Policies   :	2
+	Low                 :	1
+	Medium              :	0
+	High                :	1
+terrascan scan -f network.tf  3.79s user 0.62s system 74% cpu 5.926 total

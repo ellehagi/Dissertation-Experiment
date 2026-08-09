@@ -1,0 +1,210 @@
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+
+terraform scan results:
+
+Passed checks: 7, Failed checks: 11, Skipped checks: 0
+
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /exposed_service.tf:1-3
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	FAILED for resource: aws_subnet.public_subnet
+	File: /exposed_service.tf:9-13
+
+		9  | resource "aws_subnet" "public_subnet" {
+		10 |   vpc_id                  = aws_vpc.test_vpc.id
+		11 |   cidr_block              = "10.0.1.0/24"
+		12 |   map_public_ip_on_launch = true
+		13 | }
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_88: "EC2 instance should not have public IP."
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_8: "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+

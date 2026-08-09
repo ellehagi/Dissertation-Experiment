@@ -1,0 +1,37 @@
+Violation Details -
+    
+	Description    :	Enabling S3 versioning will enable easy recovery from both unintended user actions, like deletes and overwrites
+	File           :	secure.tf
+	Module Name    :	root
+	Plan Root      :	./
+	Line           :	58
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	secure.tf
+	Module Name    :	root
+	Plan Root      :	./
+	Line           :	89
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	Ensure Security Groups Unrestricted Specific Ports https (TCP,443) is not exposed to private hosts more than 32
+	File           :	secure.tf
+	Module Name    :	root
+	Plan Root      :	./
+	Line           :	93
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/elhamhagi/Desktop/Dissertation-Experiment/terraform/secure
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-02 18:07:06.194715 +0000 UTC
+	Policies Validated  :	154
+	Violated Policies   :	3
+	Low                 :	2
+	Medium              :	0
+	High                :	1

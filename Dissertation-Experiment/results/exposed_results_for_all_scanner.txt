@@ -1,0 +1,1452 @@
+user@tests-MacBook-Air exposed_service % time checkov -f exposed_service.tf 
+2026-07-07 21:49:39,875 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=exposed_service.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=exposed_service.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 7, Failed checks: 11, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /exposed_service.tf:1-3
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	FAILED for resource: aws_subnet.public_subnet
+	File: /exposed_service.tf:9-13
+
+		9  | resource "aws_subnet" "public_subnet" {
+		10 |   vpc_id                  = aws_vpc.test_vpc.id
+		11 |   cidr_block              = "10.0.1.0/24"
+		12 |   map_public_ip_on_launch = true
+		13 | }
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_88: "EC2 instance should not have public IP."
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_8: "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+
+checkov -f exposed_service.tf  5.42s user 2.05s system 75% cpu 9.887 total
+user@tests-MacBook-Air exposed_service % time checkov -f exposed_service.tf
+2026-07-07 21:54:26,253 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=exposed_service.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=exposed_service.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 7, Failed checks: 11, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /exposed_service.tf:1-3
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	FAILED for resource: aws_subnet.public_subnet
+	File: /exposed_service.tf:9-13
+
+		9  | resource "aws_subnet" "public_subnet" {
+		10 |   vpc_id                  = aws_vpc.test_vpc.id
+		11 |   cidr_block              = "10.0.1.0/24"
+		12 |   map_public_ip_on_launch = true
+		13 | }
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_88: "EC2 instance should not have public IP."
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_8: "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+
+checkov -f exposed_service.tf  4.90s user 1.78s system 71% cpu 9.407 total
+user@tests-MacBook-Air exposed_service % time checkov -f exposed_service.tf
+2026-07-07 21:57:50,831 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=exposed_service.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=exposed_service.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 7, Failed checks: 11, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /exposed_service.tf:1-3
+Check: CKV_AWS_24: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 22"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_23: "Ensure every security group and rule has a description"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_277: "Ensure no security groups allow ingress from 0.0.0.0:0 to port -1"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_25: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 3389"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_46: "Ensure no hard-coded secrets exist in EC2 user data"
+	PASSED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+Check: CKV2_AWS_5: "Ensure that Security Groups are attached to another resource"
+	PASSED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+Check: CKV_AWS_130: "Ensure VPC subnets do not assign public IP by default"
+	FAILED for resource: aws_subnet.public_subnet
+	File: /exposed_service.tf:9-13
+
+		9  | resource "aws_subnet" "public_subnet" {
+		10 |   vpc_id                  = aws_vpc.test_vpc.id
+		11 |   cidr_block              = "10.0.1.0/24"
+		12 |   map_public_ip_on_launch = true
+		13 | }
+
+Check: CKV_AWS_260: "Ensure no security groups allow ingress from 0.0.0.0:0 to port 80"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_382: "Ensure no security groups allow egress from 0.0.0.0:0 to port -1"
+	FAILED for resource: aws_security_group.public_sg
+	File: /exposed_service.tf:15-35
+
+		15 | resource "aws_security_group" "public_sg" {
+		16 |   name        = "public-service-sg"
+		17 |   description = "Security group for exposed EC2 instance"
+		18 |   vpc_id      = aws_vpc.test_vpc.id
+		19 | 
+		20 |   ingress {
+		21 |     description = "Allow HTTP from anywhere"
+		22 |     from_port   = 80
+		23 |     to_port     = 80
+		24 |     protocol    = "tcp"
+		25 |     cidr_blocks = ["0.0.0.0/0"]
+		26 |   }
+		27 | 
+		28 |   egress {
+		29 |     description = "Allow all outbound traffic"
+		30 |     from_port   = 0
+		31 |     to_port     = 0
+		32 |     protocol    = "-1"
+		33 |     cidr_blocks = ["0.0.0.0/0"]
+		34 |   }
+		35 | }
+
+Check: CKV_AWS_79: "Ensure Instance Metadata Service Version 1 is not enabled"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_88: "EC2 instance should not have public IP."
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_126: "Ensure that detailed monitoring is enabled for EC2 instances"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_135: "Ensure that EC2 is EBS optimized"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV_AWS_8: "Ensure all data stored in the Launch configuration or instance Elastic Blocks Store is securely encrypted"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+Check: CKV2_AWS_12: "Ensure the default security group of every VPC restricts all traffic"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_11: "Ensure VPC flow logging is enabled in all VPCs"
+	FAILED for resource: aws_vpc.test_vpc
+	File: /exposed_service.tf:5-7
+
+		5 | resource "aws_vpc" "test_vpc" {
+		6 |   cidr_block = "10.0.0.0/16"
+		7 | }
+
+Check: CKV2_AWS_41: "Ensure an IAM role is attached to EC2 instance"
+	FAILED for resource: aws_instance.public_server
+	File: /exposed_service.tf:37-47
+
+		37 | resource "aws_instance" "public_server" {
+		38 |   ami                         = "ami-08f9a9c699d2ab3f9"
+		39 |   instance_type               = "t2.micro"
+		40 |   subnet_id                   = aws_subnet.public_subnet.id
+		41 |   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+		42 |   associate_public_ip_address = true
+		43 | 
+		44 |   tags = {
+		45 |     Name = "Healthcare-Public-Server"
+		46 |   }
+		47 | }
+
+
+checkov -f exposed_service.tf  4.52s user 1.61s system 66% cpu 9.159 total
+user@tests-MacBook-Air exposed_service % time tfsec .                      
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:25
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   15    resource "aws_security_group" "public_sg" {
+   ..  
+   25  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   35    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:33
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   15    resource "aws_security_group" "public_sg" {
+   ..  
+   33  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   35    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 HIGH Subnet associates public IP address. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_subnet" "public_subnet" {
+   10      vpc_id                  = aws_vpc.test_vpc.id
+   11      cidr_block              = "10.0.1.0/24"
+   12  [   map_public_ip_on_launch = true (true)
+   13    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ip-subnet
+      Impact The instance is publicly accessible
+  Resolution Set the instance to not be publicly accessible
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ip-subnet/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet#map_public_ip_on_launch
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #4 HIGH Instance does not require IMDS access to require a token 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:37-47
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   37  ┌ resource "aws_instance" "public_server" {
+   38  │   ami                         = "ami-08f9a9c699d2ab3f9"
+   39  │   instance_type               = "t2.micro"
+   40  │   subnet_id                   = aws_subnet.public_subnet.id
+   41  │   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+   42  │   associate_public_ip_address = true
+   43  │ 
+   44  │   tags = {
+   45  └     Name = "Healthcare-Public-Server"
+   ..  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enforce-http-token-imds
+      Impact Instance metadata service can be interacted with freely
+  Resolution Enable HTTP token requirement for IMDS
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enforce-http-token-imds/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#metadata-options
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #5 HIGH Root block device is not encrypted. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:37-47
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   37  ┌ resource "aws_instance" "public_server" {
+   38  │   ami                         = "ami-08f9a9c699d2ab3f9"
+   39  │   instance_type               = "t2.micro"
+   40  │   subnet_id                   = aws_subnet.public_subnet.id
+   41  │   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+   42  │   associate_public_ip_address = true
+   43  │ 
+   44  │   tags = {
+   45  └     Name = "Healthcare-Public-Server"
+   ..  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enable-at-rest-encryption
+      Impact The block device could be compromised and read from
+  Resolution Turn on encryption for all block devices
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-at-rest-encryption/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#ebs-ephemeral-and-root-block-devices
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #6 MEDIUM VPC Flow Logs is not enabled for VPC  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:5-7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_vpc" "test_vpc" {
+    6      cidr_block = "10.0.0.0/16"
+    7    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-require-vpc-flow-logs-for-all-vpcs
+      Impact Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.
+  Resolution Enable flow logs for VPC
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             8.803047ms
+  parsing              3.909171ms
+  adaptation           19.355175ms
+  checks               8.928035ms
+  total                40.995428ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     5
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               4
+  ignored              0
+  critical             2
+  high                 3
+  medium               1
+  low                  0
+
+  4 passed, 6 potential problem(s) detected.
+
+tfsec .  1.76s user 0.23s system 106% cpu 1.863 total
+user@tests-MacBook-Air exposed_service % time tfsec .
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:25
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   15    resource "aws_security_group" "public_sg" {
+   ..  
+   25  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   35    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:33
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   15    resource "aws_security_group" "public_sg" {
+   ..  
+   33  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   35    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 HIGH Subnet associates public IP address. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_subnet" "public_subnet" {
+   10      vpc_id                  = aws_vpc.test_vpc.id
+   11      cidr_block              = "10.0.1.0/24"
+   12  [   map_public_ip_on_launch = true (true)
+   13    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ip-subnet
+      Impact The instance is publicly accessible
+  Resolution Set the instance to not be publicly accessible
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ip-subnet/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet#map_public_ip_on_launch
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #4 HIGH Instance does not require IMDS access to require a token 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:37-47
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   37  ┌ resource "aws_instance" "public_server" {
+   38  │   ami                         = "ami-08f9a9c699d2ab3f9"
+   39  │   instance_type               = "t2.micro"
+   40  │   subnet_id                   = aws_subnet.public_subnet.id
+   41  │   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+   42  │   associate_public_ip_address = true
+   43  │ 
+   44  │   tags = {
+   45  └     Name = "Healthcare-Public-Server"
+   ..  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enforce-http-token-imds
+      Impact Instance metadata service can be interacted with freely
+  Resolution Enable HTTP token requirement for IMDS
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enforce-http-token-imds/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#metadata-options
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #5 HIGH Root block device is not encrypted. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:37-47
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   37  ┌ resource "aws_instance" "public_server" {
+   38  │   ami                         = "ami-08f9a9c699d2ab3f9"
+   39  │   instance_type               = "t2.micro"
+   40  │   subnet_id                   = aws_subnet.public_subnet.id
+   41  │   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+   42  │   associate_public_ip_address = true
+   43  │ 
+   44  │   tags = {
+   45  └     Name = "Healthcare-Public-Server"
+   ..  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enable-at-rest-encryption
+      Impact The block device could be compromised and read from
+  Resolution Turn on encryption for all block devices
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-at-rest-encryption/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#ebs-ephemeral-and-root-block-devices
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #6 MEDIUM VPC Flow Logs is not enabled for VPC  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:5-7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_vpc" "test_vpc" {
+    6      cidr_block = "10.0.0.0/16"
+    7    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-require-vpc-flow-logs-for-all-vpcs
+      Impact Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.
+  Resolution Enable flow logs for VPC
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             11.613577ms
+  parsing              5.079579ms
+  adaptation           11.34238ms
+  checks               13.573471ms
+  total                41.609007ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     5
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               4
+  ignored              0
+  critical             2
+  high                 3
+  medium               1
+  low                  0
+
+  4 passed, 6 potential problem(s) detected.
+
+tfsec .  2.48s user 0.20s system 75% cpu 3.535 total
+user@tests-MacBook-Air exposed_service % time tfsec .
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:25
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   15    resource "aws_security_group" "public_sg" {
+   ..  
+   25  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   35    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:33
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   15    resource "aws_security_group" "public_sg" {
+   ..  
+   33  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   35    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 HIGH Subnet associates public IP address. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:12
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    9    resource "aws_subnet" "public_subnet" {
+   10      vpc_id                  = aws_vpc.test_vpc.id
+   11      cidr_block              = "10.0.1.0/24"
+   12  [   map_public_ip_on_launch = true (true)
+   13    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ip-subnet
+      Impact The instance is publicly accessible
+  Resolution Set the instance to not be publicly accessible
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ip-subnet/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/subnet#map_public_ip_on_launch
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #4 HIGH Instance does not require IMDS access to require a token 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:37-47
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   37  ┌ resource "aws_instance" "public_server" {
+   38  │   ami                         = "ami-08f9a9c699d2ab3f9"
+   39  │   instance_type               = "t2.micro"
+   40  │   subnet_id                   = aws_subnet.public_subnet.id
+   41  │   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+   42  │   associate_public_ip_address = true
+   43  │ 
+   44  │   tags = {
+   45  └     Name = "Healthcare-Public-Server"
+   ..  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enforce-http-token-imds
+      Impact Instance metadata service can be interacted with freely
+  Resolution Enable HTTP token requirement for IMDS
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enforce-http-token-imds/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#metadata-options
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #5 HIGH Root block device is not encrypted. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:37-47
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   37  ┌ resource "aws_instance" "public_server" {
+   38  │   ami                         = "ami-08f9a9c699d2ab3f9"
+   39  │   instance_type               = "t2.micro"
+   40  │   subnet_id                   = aws_subnet.public_subnet.id
+   41  │   vpc_security_group_ids      = [aws_security_group.public_sg.id]
+   42  │   associate_public_ip_address = true
+   43  │ 
+   44  │   tags = {
+   45  └     Name = "Healthcare-Public-Server"
+   ..  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enable-at-rest-encryption
+      Impact The block device could be compromised and read from
+  Resolution Turn on encryption for all block devices
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-at-rest-encryption/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/instance#ebs-ephemeral-and-root-block-devices
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #6 MEDIUM VPC Flow Logs is not enabled for VPC  
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  exposed_service.tf:5-7
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_vpc" "test_vpc" {
+    6      cidr_block = "10.0.0.0/16"
+    7    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-require-vpc-flow-logs-for-all-vpcs
+      Impact Without VPC flow logs, you risk not having enough information about network traffic flow to investigate incidents or identify security issues.
+  Resolution Enable flow logs for VPC
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/require-vpc-flow-logs-for-all-vpcs/
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             9.268472ms
+  parsing              1.30859ms
+  adaptation           9.425557ms
+  checks               9.028031ms
+  total                29.03065ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     5
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               4
+  ignored              0
+  critical             2
+  high                 3
+  medium               1
+  low                  0
+
+  4 passed, 6 potential problem(s) detected.
+
+tfsec .  1.70s user 0.14s system 99% cpu 1.842 total
+user@tests-MacBook-Air exposed_service % time terrascan scan -f exposed_service.tf
+2026/07/07 22:11:09 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Violation Details -
+    
+	Description    :	Ensure that detailed monitoring is enabled for EC2 instances.
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	37
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+	Description    :	Security Groups - Unrestricted Specific Ports - (HTTP,80)
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	15
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	5
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	EC2 instances should disable IMDS or require IMDSv2 as this can be related to the weaponization phase of kill chain
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	37
+	Severity       :	MEDIUM
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/user/Desktop/Dissertation-Experiment/terraform/exposed_service/exposed_service.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 21:11:12.671259 +0000 UTC
+	Policies Validated  :	144
+	Violated Policies   :	4
+	Low                 :	1
+	Medium              :	1
+	High                :	2
+terrascan scan -f exposed_service.tf  3.26s user 0.74s system 105% cpu 3.780 total
+user@tests-MacBook-Air exposed_service % time terrascan scan -f exposed_service.tf
+2026/07/07 22:15:15 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Violation Details -
+    
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	5
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	Ensure that detailed monitoring is enabled for EC2 instances.
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	37
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+	Description    :	EC2 instances should disable IMDS or require IMDSv2 as this can be related to the weaponization phase of kill chain
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	37
+	Severity       :	MEDIUM
+	-----------------------------------------------------------------------
+	
+	Description    :	Security Groups - Unrestricted Specific Ports - (HTTP,80)
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	15
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/user/Desktop/Dissertation-Experiment/terraform/exposed_service/exposed_service.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 21:15:18.527684 +0000 UTC
+	Policies Validated  :	144
+	Violated Policies   :	4
+	Low                 :	1
+	Medium              :	1
+	High                :	2
+terrascan scan -f exposed_service.tf  3.02s user 0.66s system 105% cpu 3.480 total
+user@tests-MacBook-Air exposed_service % time terrascan scan -f exposed_service.tf
+2026/07/07 22:18:18 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Violation Details -
+    
+	Description    :	Ensure VPC flow logging is enabled in all VPCs
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	5
+	Severity       :	LOW
+	-----------------------------------------------------------------------
+	
+	Description    :	EC2 instances should disable IMDS or require IMDSv2 as this can be related to the weaponization phase of kill chain
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	37
+	Severity       :	MEDIUM
+	-----------------------------------------------------------------------
+	
+	Description    :	Security Groups - Unrestricted Specific Ports - (HTTP,80)
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	15
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+	Description    :	Ensure that detailed monitoring is enabled for EC2 instances.
+	File           :	exposed_service.tf
+	Module Name    :	root
+	Line           :	37
+	Severity       :	HIGH
+	-----------------------------------------------------------------------
+	
+
+Scan Summary -
+
+	File/Folder         :	/Users/user/Desktop/Dissertation-Experiment/terraform/exposed_service/exposed_service.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 21:18:21.870878 +0000 UTC
+	Policies Validated  :	144
+	Violated Policies   :	4
+	Low                 :	1
+	Medium              :	1
+	High                :	2
+terrascan scan -f exposed_service.tf  3.06s user 0.48s system 86% cpu 4.089 total

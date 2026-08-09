@@ -1,0 +1,1039 @@
+euserlhamhagi@tests-MacBook-Air iam % time checkov -f iam.tf           
+2026-07-07 21:16:59,982 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):user
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=iam.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=iam.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 1, Failed checks: 9, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /iam.tf:1-3
+Check: CKV_AWS_288: "Ensure IAM policies does not allow data exfiltration"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_290: "Ensure IAM policies does not allow write access without constraints"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_287: "Ensure IAM policies does not allow credentials exposure"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_289: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_355: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_286: "Ensure IAM policies does not allow privilege escalation"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+
+checkov -f iam.tf  5.68s user 2.04s system 76% cpu 10.132 total
+user@tests-MacBook-Air iam % time checkov -f iam.tf
+2026-07-07 21:19:52,313 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=iam.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=iam.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 1, Failed checks: 9, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /iam.tf:1-3
+Check: CKV_AWS_288: "Ensure IAM policies does not allow data exfiltration"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_290: "Ensure IAM policies does not allow write access without constraints"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_287: "Ensure IAM policies does not allow credentials exposure"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_289: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_355: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_286: "Ensure IAM policies does not allow privilege escalation"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+
+checkov -f iam.tf  5.65s user 1.96s system 75% cpu 10.129 total
+user@tests-MacBook-Air iam % time checkov -f iam.tf
+2026-07-07 21:22:20,920 [MainThread  ] [WARNI]  Failed to get the checkov mappings and guidelines from https://api0.prismacloud.io/bridgecrew/api/v2/guidelines. Skips using BC_* IDs will not work.
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 464, in _make_request
+    self._validate_conn(conn)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 1106, in _validate_conn
+    conn.connect()
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 796, in connect
+    sock_and_verified = _ssl_wrap_socket_and_match_hostname(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connection.py", line 975, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 433, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/ssl_.py", line 477, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 513, in wrap_socket
+    return self.sslsocket_class._create(
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1071, in _create
+    self.do_handshake()
+  File "/Library/Frameworks/Python.framework/Versions/3.10/lib/python3.10/ssl.py", line 1342, in do_handshake
+    self._sslobj.do_handshake()
+ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 788, in urlopen
+    response = self._make_request(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 488, in _make_request
+    raise new_e
+urllib3.exceptions.SSLError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/checkov/common/bridgecrew/platform_integration.py", line 1276, in get_public_run_config
+    request = self.http.request("GET", self.guidelines_api_url, headers=headers)  # type:ignore[no-untyped-call]
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 135, in request
+    return self.request_encode_url(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/_request_methods.py", line 182, in request_encode_url
+    return self.urlopen(method, url, **extra_kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/poolmanager.py", line 457, in urlopen
+    response = conn.urlopen(method, u.request_uri, **kw)
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 872, in urlopen
+    return self.urlopen(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/connectionpool.py", line 842, in urlopen
+    retries = retries.increment(
+  File "/Users/user/Library/Python/3.10/lib/python/site-packages/urllib3/util/retry.py", line 543, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='api0.prismacloud.io', port=443): Max retries exceeded with url: /bridgecrew/api/v2/guidelines (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:997)')))
+[ terraform framework ]: 100%|████████████████████|[1/1], Current File Scanned=iam.tf
+[ secrets framework ]: 100%|████████████████████|[1/1], Current File Scanned=iam.tf
+
+
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+Update available 3.3.6 -> 3.3.7
+Run pip3 install -U checkov to update 
+
+
+terraform scan results:
+
+Passed checks: 1, Failed checks: 9, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /iam.tf:1-3
+Check: CKV_AWS_288: "Ensure IAM policies does not allow data exfiltration"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_290: "Ensure IAM policies does not allow write access without constraints"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_287: "Ensure IAM policies does not allow credentials exposure"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_63: "Ensure no IAM policies documents allow "*" as a statement's actions"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_289: "Ensure IAM policies does not allow permissions management / resource exposure without constraints"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_62: "Ensure IAM policies that allow full "*-*" administrative privileges are not created"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_355: "Ensure no IAM policies documents allow "*" as a statement's resource for restrictable actions"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV_AWS_286: "Ensure IAM policies does not allow privilege escalation"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+Check: CKV2_AWS_40: "Ensure AWS IAM policy does not allow full IAM privileges"
+	FAILED for resource: aws_iam_policy.insecure_policy
+	File: /iam.tf:5-21
+
+		5  | resource "aws_iam_policy" "insecure_policy" {
+		6  |   name        = "insecure-healthcare-policy"
+		7  |   description = "Highest privilege policy for insecure baseline"
+		8  | 
+		9  |   policy = jsonencode({
+		10 |     Version = "2012-10-17"
+		11 |     Statement = [
+		12 |       {
+		13 |         Effect = "Allow"
+		14 |         Action = [
+		15 |           "*"
+		16 |         ]
+		17 |         Resource = "*"
+		18 |       }
+		19 |     ]
+		20 |   })
+		21 | }
+
+checkov -f iam.tf  4.97s user 1.57s system 65% cpu 9.974 total
+user@tests-MacBook-Air iam % time tfsec .                     
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Results #1-2 HIGH IAM policy document uses wildcarded action '*' (2 similar results)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  iam.tf:10
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_iam_policy" "insecure_policy" {
+    .  
+   10  [     Version = "2012-10-17"
+   ..  
+   21    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Individual Causes
+  - iam.tf:5-21 (aws_iam_policy.insecure_policy) 2 instances
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-iam-no-policy-wildcards
+      Impact Overly permissive policies may grant access to sensitive resources
+  Resolution Specify the exact permissions required, and to which resources they should apply instead of using wildcards.
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/iam/no-policy-wildcards/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             619.295µs
+  parsing              5.38607ms
+  adaptation           21.270797ms
+  checks               8.947639ms
+  total                36.223801ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     2
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               0
+  ignored              0
+  critical             0
+  high                 2
+  medium               0
+  low                  0
+
+  2 potential problem(s) detected.
+
+tfsec .  1.72s user 0.19s system 107% cpu 1.775 total
+user@tests-MacBook-Air iam % time tfsec .
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Results #1-2 HIGH IAM policy document uses wildcarded action '*' (2 similar results)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  iam.tf:10
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_iam_policy" "insecure_policy" {
+    .  
+   10  [     Version = "2012-10-17"
+   ..  
+   21    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Individual Causes
+  - iam.tf:5-21 (aws_iam_policy.insecure_policy)
+  - iam.tf:5-21 (aws_iam_policy.insecure_policy)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-iam-no-policy-wildcards
+      Impact Overly permissive policies may grant access to sensitive resources
+  Resolution Specify the exact permissions required, and to which resources they should apply instead of using wildcards.
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/iam/no-policy-wildcards/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             10.039688ms
+  parsing              3.292058ms
+  adaptation           7.391623ms
+  checks               26.317745ms
+  total                47.041114ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     2
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               0
+  ignored              0
+  critical             0
+  high                 2
+  medium               0
+  low                  0
+
+  2 potential problem(s) detected.
+
+tfsec .  1.85s user 0.18s system 77% cpu 2.609 total
+user@tests-MacBook-Air iam % time tfsec .
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Results #1-2 HIGH IAM policy document uses wildcarded action '*' (2 similar results)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  iam.tf:10
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+    5    resource "aws_iam_policy" "insecure_policy" {
+    .  
+   10  [     Version = "2012-10-17"
+   ..  
+   21    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Individual Causes
+  - iam.tf:5-21 (aws_iam_policy.insecure_policy) 2 instances
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-iam-no-policy-wildcards
+      Impact Overly permissive policies may grant access to sensitive resources
+  Resolution Specify the exact permissions required, and to which resources they should apply instead of using wildcards.
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/iam/no-policy-wildcards/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             815.396µs
+  parsing              9.303171ms
+  adaptation           19.805229ms
+  checks               8.96742ms
+  total                38.891216ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     2
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               0
+  ignored              0
+  critical             0
+  high                 2
+  medium               0
+  low                  0
+
+  2 potential problem(s) detected.
+
+tfsec .  2.00s user 0.21s system 75% cpu 2.913 total
+user@tests-MacBook-Air iam % time terrascan scan -f iam.tf    
+2026/07/07 21:32:04 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Scan Summary -
+
+	File/Folder         :	/Users/user/Desktop/Dissertation-Experiment/terraform/iam/iam.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 20:32:06.861018 +0000 UTC
+	Policies Validated  :	1
+	Violated Policies   :	0
+	Low                 :	0
+	Medium              :	0
+	High                :	0
+terrascan scan -f iam.tf  3.21s user 0.65s system 110% cpu 3.507 total
+user@tests-MacBook-Air iam % time terrascan scan -f iam.tf
+2026/07/07 21:36:05 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Scan Summary -
+
+	File/Folder         :	/Users/user/Desktop/Dissertation-Experiment/terraform/iam/iam.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 20:36:08.582348 +0000 UTC
+	Policies Validated  :	1
+	Violated Policies   :	0
+	Low                 :	0
+	Medium              :	0
+	High                :	0
+terrascan scan -f iam.tf  3.18s user 0.48s system 82% cpu 4.420 total
+user@tests-MacBook-Air iam % time terrascan scan -f iam.tf
+2026/07/07 21:38:55 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Scan Summary -
+
+	File/Folder         :	/Users/user/Desktop/Dissertation-Experiment/terraform/iam/iam.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-07 20:38:58.51726 +0000 UTC
+	Policies Validated  :	1
+	Violated Policies   :	0
+	Low                 :	0
+	Medium              :	0
+	High                :	0
+terrascan scan -f iam.tf  3.15s user 0.48s system 83% cpu 4.353 total

@@ -1,0 +1,90 @@
+       _               _
+   ___| |__   ___  ___| | _______   __
+  / __| '_ \ / _ \/ __| |/ / _ \ \ / /
+ | (__| | | |  __/ (__|   < (_) \ V /
+  \___|_| |_|\___|\___|_|\_\___/ \_/
+
+By Prisma Cloud | version: 3.3.6 
+
+terraform scan results:
+
+Passed checks: 10, Failed checks: 6, Skipped checks: 0
+
+Check: CKV_AWS_41: "Ensure no hard coded AWS access key and secret key exists in provider"
+	PASSED for resource: aws.default
+	File: /encryption.tf:1-3
+Check: CKV_AWS_93: "Ensure S3 bucket policy does not lockout all but root user. (Prevent lockouts needing root account fixes)"
+	PASSED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+Check: CKV_AWS_53: "Ensure S3 bucket has block public ACLS enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.unencrypted_bucket_block
+	File: /encryption.tf:9-16
+Check: CKV_AWS_54: "Ensure S3 bucket has block public policy enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.unencrypted_bucket_block
+	File: /encryption.tf:9-16
+Check: CKV_AWS_55: "Ensure S3 bucket has ignore public ACLs enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.unencrypted_bucket_block
+	File: /encryption.tf:9-16
+Check: CKV_AWS_56: "Ensure S3 bucket has 'restrict_public_buckets' enabled"
+	PASSED for resource: aws_s3_bucket_public_access_block.unencrypted_bucket_block
+	File: /encryption.tf:9-16
+Check: CKV_AWS_20: "S3 Bucket has an ACL defined which allows public READ access."
+	PASSED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+Check: CKV_AWS_19: "Ensure all data stored in the S3 bucket is securely encrypted at rest"
+	PASSED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+Check: CKV2_AWS_6: "Ensure that S3 bucket has a Public Access block"
+	PASSED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+Check: CKV_AWS_57: "S3 Bucket has an ACL defined which allows public WRITE access."
+	PASSED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+Check: CKV2_AWS_62: "Ensure S3 buckets should have event notifications enabled"
+	FAILED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+
+		5 | resource "aws_s3_bucket" "unencrypted_bucket" {
+		6 |   bucket = "healthcare-unencrypted-bucket-example"
+		7 | }
+
+Check: CKV2_AWS_61: "Ensure that an S3 bucket has a lifecycle configuration"
+	FAILED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+
+		5 | resource "aws_s3_bucket" "unencrypted_bucket" {
+		6 |   bucket = "healthcare-unencrypted-bucket-example"
+		7 | }
+
+Check: CKV_AWS_18: "Ensure the S3 bucket has access logging enabled"
+	FAILED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+
+		5 | resource "aws_s3_bucket" "unencrypted_bucket" {
+		6 |   bucket = "healthcare-unencrypted-bucket-example"
+		7 | }
+
+Check: CKV_AWS_145: "Ensure that S3 buckets are encrypted with KMS by default"
+	FAILED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+
+		5 | resource "aws_s3_bucket" "unencrypted_bucket" {
+		6 |   bucket = "healthcare-unencrypted-bucket-example"
+		7 | }
+
+Check: CKV_AWS_144: "Ensure that S3 bucket has cross-region replication enabled"
+	FAILED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+
+		5 | resource "aws_s3_bucket" "unencrypted_bucket" {
+		6 |   bucket = "healthcare-unencrypted-bucket-example"
+		7 | }
+
+Check: CKV_AWS_21: "Ensure all data stored in the S3 bucket have versioning enabled"
+	FAILED for resource: aws_s3_bucket.unencrypted_bucket
+	File: /encryption.tf:5-7
+
+		5 | resource "aws_s3_bucket" "unencrypted_bucket" {
+		6 |   bucket = "healthcare-unencrypted-bucket-example"
+		7 | }
+

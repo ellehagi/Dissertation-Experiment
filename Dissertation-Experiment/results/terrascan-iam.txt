@@ -1,0 +1,32 @@
+elhamhagi@tests-MacBook-Air iam % terrascan scan -f iam.tf
+2026/07/03 01:30:40 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Scan Summary -
+
+	File/Folder         :	/Users/elhamhagi/Desktop/Dissertation-Experiment/terraform/iam/iam.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-03 00:30:43.421844 +0000 UTC
+	Policies Validated  :	1
+	Violated Policies   :	0
+	Low                 :	0
+	Medium              :	0
+	High                :	0
+elhamhagi@tests-MacBook-Air iam % terrascan version
+version: v1.19.9
+elhamhagi@tests-MacBook-Air iam % terrascan scan -i terraform -f iam.tf -v
+2026/07/03 01:33:15 [DEBUG] GET https://registry.terraform.io/v1/providers/hashicorp/aws/versions
+
+
+
+Scan Summary -
+
+	File/Folder         :	/Users/elhamhagi/Desktop/Dissertation-Experiment/terraform/iam/iam.tf
+	IaC Type            :	terraform
+	Scanned At          :	2026-07-03 00:33:18.118845 +0000 UTC
+	Policies Validated  :	1
+	Violated Policies   :	0
+	Low                 :	0
+	Medium              :	0
+	High                :	0
